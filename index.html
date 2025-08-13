@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全宣传 | 守护数字生活</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36BFFA',
+                        accent: '#0CC0DF',
+                        dark: '#1D2939',
+                        light: '#F9FAFB',
+                        danger: '#F53F3F',
+                        warning: '#FF7D00',
+                        success: '#00B42A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+
+    <style>
+        /* 基础动画效果 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 滚动进度条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #165DFF;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0E42D2;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+<!-- 导航栏 -->
+<header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 shadow-md">
+    <div class="container mx-auto px-4 py-3">
+        <nav class="flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                    <i class="fa fa-shield text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-primary">网络安全宣传</span>
+            </a>
+
+            <!-- 桌面导航 -->
+            <ul class="hidden md:flex items-center space-x-8">
+                <li><a href="#home" class="nav-link font-medium hover:text-primary transition-colors">首页</a></li>
+                <li><a href="#life" class="nav-link font-medium hover:text-primary transition-colors">生活中的网络安全</a></li>
+                <li><a href="#work" class="nav-link font-medium hover:text-primary transition-colors">工作中的网络安全</a></li>
+                <li><a href="#laws" class="nav-link font-medium hover:text-primary transition-colors">法规中的网络安全</a></li>
+                <li><a href="#quiz" class="nav-link font-medium hover:text-primary transition-colors">知识问答</a></li>
+            </ul>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-dark focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t animate-fade-in-down">
+        <div class="container mx-auto px-4 py-3">
+            <ul class="space-y-3">
+                <li><a href="#home" class="block py-2 hover:text-primary transition-colors">首页</a></li>
+                <li><a href="#life" class="block py-2 hover:text-primary transition-colors">生活中的网络安全</a></li>
+                <li><a href="#work" class="block py-2 hover:text-primary transition-colors">工作中的网络安全</a></li>
+                <li><a href="#laws" class="block py-2 hover:text-primary transition-colors">法规中的网络安全</a></li>
+                <li><a href="#quiz" class="block py-2 hover:text-primary transition-colors">知识问答</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- 首页/Hero区域 -->
+    <section id="home" class="pt-28 pb-20 bg-gradient-to-br from-primary/90 to-secondary/90 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow mb-6">
+                        守护数字生活<br>
+                        <span class="text-light/90">共筑网络安全防线</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-light/90 mb-8 max-w-lg">
+                        网络安全关乎每个人的数字生活。了解网络安全知识，掌握防护技能，是我们在数字时代的必备能力。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#life" class="px-8 py-3 bg-white text-primary font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            开始学习 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#quiz" class="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all">
+                            知识测试
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-in" style="animation-delay: 0.3s">
+                    <img src="https://picsum.photos/id/180/600/400" alt="网络安全防护概念图，展示各种安全防护措施" class="rounded-xl shadow-2xl w-full object-cover h-[300px] md:h-[400px]">
+                </div>
+            </div>
+
+            <!-- 数据统计 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <div class="text-4xl font-bold mb-2">85%</div>
+                    <div class="text-light/80">网络攻击源于人为疏忽</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <div class="text-4xl font-bold mb-2">3.8亿</div>
+                    <div class="text-light/80">我国网民遭遇过网络诈骗</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <div class="text-4xl font-bold mb-2">92%</div>
+                    <div class="text-light/80">安全事件可通过预防避免</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <div class="text-4xl font-bold mb-2">2023</div>
+                    <div class="text-light/80">网络安全法修订实施</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 生活中的网络安全 -->
+    <section id="life" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">日常生活</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">生活中的网络安全</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    在数字化生活中，网络安全威胁无处不在。从手机支付到社交媒体，保护个人信息安全至关重要。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 卡片1 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-lock text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">密码安全管理</h3>
+                    <p class="text-gray-600 mb-4">
+                        使用复杂密码并定期更换，不同平台使用不同密码，避免使用生日、手机号等易被猜测的信息作为密码。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>密码长度至少12位，包含大小写字母、数字和特殊符号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>使用密码管理器存储和生成密码</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>定期更换重要账号密码，建议每3-6个月更换一次</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片2 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-mobile text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">移动设备安全</h3>
+                    <p class="text-gray-600 mb-4">
+                        移动设备存储大量个人信息，需加强安全防护，防止信息泄露和设备被控制。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>及时更新系统和应用程序，修复安全漏洞</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>仅从官方应用商店下载应用，仔细查看权限请求</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>开启手机锁屏密码和指纹/面部识别</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片3 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-shopping-cart text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">网络购物安全</h3>
+                    <p class="text-gray-600 mb-4">
+                        网络购物便捷的同时也存在风险，需提高警惕，保护个人财产安全。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>选择正规购物平台，核实商家资质</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>不轻易点击不明链接和二维码，防范钓鱼网站</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>使用安全支付方式，避免直接转账给个人</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片4 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-envelope text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">邮件与信息安全</h3>
+                    <p class="text-gray-600 mb-4">
+                        电子邮件和即时消息是网络攻击的常见载体，需谨慎处理不明信息。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>警惕不明发件人的邮件，不轻易打开附件</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>核实可疑链接，鼠标悬停查看实际网址</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>开启垃圾邮件过滤功能，减少诈骗风险</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片5 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-wifi text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">公共网络安全</h3>
+                    <p class="text-gray-600 mb-4">
+                        公共Wi-Fi存在安全隐患，连接时需采取防护措施，防止信息泄露。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>避免在公共Wi-Fi下进行网银操作和输入敏感信息</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>使用VPN加密网络连接，保护数据传输安全</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>确认Wi-Fi名称，防范仿冒的钓鱼热点</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 卡片6 -->
+                <div class="bg-light rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-user-secret text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">个人信息保护</h3>
+                    <p class="text-gray-600 mb-4">
+                        个人信息是宝贵的数字资产，需谨慎管理和保护，防止被滥用。
+                    </p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>不随意透露身份证号、银行卡号等敏感信息</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>定期检查社交媒体隐私设置，限制信息公开范围</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-success mt-1 mr-2"></i>
+                            <span>妥善处理含个人信息的快递单、账单等纸质材料</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 常见诈骗类型 -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold mb-8 text-center">常见网络诈骗类型</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img src="https://picsum.photos/id/3/600/400" alt="网络诈骗案例图示" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end">
+                            <div class="p-6 text-white">
+                                <h4 class="text-xl font-bold mb-2">钓鱼网站诈骗</h4>
+                                <p>伪造银行、电商等网站，骗取用户账号密码和个人信息</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl">
+                        <img src="https://picsum.photos/id/201/600/400" alt="电信诈骗图示" class="w-full h-64 object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end">
+                            <div class="p-6 text-white">
+                                <h4 class="text-xl font-bold mb-2">冒充公检法诈骗</h4>
+                                <p>冒充公安、检察院等执法人员，以涉嫌犯罪为由要求转账</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作中的网络安全 -->
+    <section id="work" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">职场环境</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">工作中的网络安全</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    职场网络安全不仅关系到个人信息安全，更关乎企业数据和商业机密保护。每位员工都是安全防线的重要一环。
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-1/2">
+                    <img src="https://picsum.photos/id/160/600/500" alt="企业网络安全防护示意图" class="rounded-xl shadow-lg w-full h-auto">
+
+                    <!-- 安全事件统计 -->
+                    <div class="mt-10 bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-6">企业网络安全事件统计</h3>
+                        <canvas id="securityChart" width="400" height="250"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2">
+                    <div class="space-y-8">
+                        <!-- 工作安全要点1 -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fa fa-building text-primary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <h3 class="text-xl font-bold mb-3">企业数据保护</h3>
+                                    <p class="text-gray-600">
+                                        遵守企业数据管理规定，不私自拷贝、传输和存储敏感数据，防止商业机密泄露。重要文件需加密存储，离开工位时锁定电脑。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 工作安全要点2 -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fa fa-laptop text-primary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <h3 class="text-xl font-bold mb-3">办公设备安全</h3>
+                                    <p class="text-gray-600">
+                                        保持办公电脑和移动设备更新，安装企业指定的安全软件，不连接不明外部设备，不安装未经授权的软件。远程办公时使用企业专用VPN。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 工作安全要点3 -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fa fa-users text-primary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <h3 class="text-xl font-bold mb-3">社交工程防范</h3>
+                                    <p class="text-gray-600">
+                                        警惕针对企业的钓鱼攻击和社会工程学诈骗，不随意透露同事信息和企业内部情况，对可疑邮件和电话保持警惕，及时向IT部门报告。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 工作安全要点4 -->
+                        <div class="bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fa fa-bug text-primary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <h3 class="text-xl font-bold mb-3">安全事件响应</h3>
+                                    <p class="text-gray-600">
+                                        发现安全漏洞或可疑事件时，立即停止相关操作，保护现场，并按照企业流程向IT安全部门报告，不擅自处理或隐瞒安全问题。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 安全最佳实践 -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold mb-8 text-center">职场网络安全最佳实践</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-check text-success text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">定期参加安全培训</h4>
+                        <p class="text-gray-600">不断更新安全知识，了解最新威胁和防护措施</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-key text-success text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">使用强密码和多因素认证</h4>
+                        <p class="text-gray-600">保护企业账号安全，防止未授权访问</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-file-text text-success text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">遵循数据分类和处理规范</h4>
+                        <p class="text-gray-600">根据数据敏感程度采取相应保护措施</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 法规中的网络安全 -->
+    <section id="laws" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">法律保障</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">法规中的网络安全</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    网络空间不是法外之地。我国已建立完善的网络安全法律法规体系，为网络安全提供法律保障。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 主要法律法规 -->
+                <div class="lg:col-span-2">
+                    <div class="space-y-6">
+                        <!-- 网络安全法 -->
+                        <div class="bg-light rounded-xl shadow-md overflow-hidden">
+                            <div class="bg-primary text-white p-6">
+                                <h3 class="text-xl font-bold flex items-center">
+                                    <i class="fa fa-book mr-3"></i>
+                                    中华人民共和国网络安全法
+                                </h3>
+                                <p class="mt-2 opacity-90">实施日期：2017年6月1日，2023年修订</p>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-700 mb-4">
+                                    网络安全法是我国网络安全领域的基本法律，确立了网络安全的等级保护制度、关键信息基础设施安全保护制度、个人信息保护制度等基本制度。
+                                </p>
+                                <h4 class="font-bold text-lg mb-2">核心内容：</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>明确网络运营者的安全义务和个人信息保护责任</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>规定关键信息基础设施的特殊保护要求</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>确立网络安全事件的应急处置机制</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>明确网络违法行为的法律责任</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 数据安全法 -->
+                        <div class="bg-light rounded-xl shadow-md overflow-hidden">
+                            <div class="bg-primary text-white p-6">
+                                <h3 class="text-xl font-bold flex items-center">
+                                    <i class="fa fa-database mr-3"></i>
+                                    中华人民共和国数据安全法
+                                </h3>
+                                <p class="mt-2 opacity-90">实施日期：2021年9月1日</p>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-700 mb-4">
+                                    数据安全法旨在规范数据处理活动，保障数据安全，促进数据开发利用，保护个人、组织的合法权益，维护国家主权、安全和发展利益。
+                                </p>
+                                <h4 class="font-bold text-lg mb-2">核心内容：</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>建立数据分类分级保护制度，对重要数据实施重点保护</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>明确数据处理者的安全责任和数据安全管理制度</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>规范数据跨境流动，保护国家数据安全</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 个人信息保护法 -->
+                        <div class="bg-light rounded-xl shadow-md overflow-hidden">
+                            <div class="bg-primary text-white p-6">
+                                <h3 class="text-xl font-bold flex items-center">
+                                    <i class="fa fa-user mr-3"></i>
+                                    中华人民共和国个人信息保护法
+                                </h3>
+                                <p class="mt-2 opacity-90">实施日期：2021年11月1日</p>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-gray-700 mb-4">
+                                    个人信息保护法是我国首部专门针对个人信息保护的法律，确立了个人信息处理的基本原则和个人的各项权利。
+                                </p>
+                                <h4 class="font-bold text-lg mb-2">核心内容：</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>明确个人信息处理应遵循合法、正当、必要和诚信原则</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>赋予个人知情权、决定权、更正权、删除权等权利</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <span>规范个人信息的收集、存储、使用、加工、传输等活动</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 法律责任和案例 -->
+                <div class="space-y-6">
+                    <!-- 法律责任 -->
+                    <div class="bg-light rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-gavel text-primary mr-2"></i>
+                            网络违法的法律责任
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-danger">民事责任</h4>
+                                <p class="text-gray-600 text-sm">侵犯他人权益的，需承担停止侵害、消除影响、赔礼道歉、赔偿损失等民事责任。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-warning">行政责任</h4>
+                                <p class="text-gray-600 text-sm">包括警告、罚款、没收违法所得、吊销许可证或营业执照、行政拘留等。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-danger">刑事责任</h4>
+                                <p class="text-gray-600 text-sm">构成犯罪的，将依法追究刑事责任，包括有期徒刑、拘役、罚金等，最高可判处无期徒刑。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 典型案例 -->
+                    <div class="bg-light rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-balance-scale text-primary mr-2"></i>
+                            典型案例警示
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-danger pl-4 py-1">
+                                <h4 class="font-bold">非法获取公民个人信息案</h4>
+                                <p class="text-gray-600 text-sm">某公司非法收集并出售公民个人信息，负责人被判处有期徒刑3年，并处罚金50万元。</p>
+                            </div>
+                            <div class="border-l-4 border-danger pl-4 py-1">
+                                <h4 class="font-bold">网络诈骗案</h4>
+                                <p class="text-gray-600 text-sm">犯罪团伙通过虚假投资平台实施诈骗，涉案金额达2亿元，主犯被判处无期徒刑。</p>
+                            </div>
+                            <div class="border-l-4 border-danger pl-4 py-1">
+                                <h4 class="font-bold">拒不履行网络安全义务案</h4>
+                                <p class="text-gray-600 text-sm">某网络平台因未落实安全管理制度导致用户信息泄露，被罚款100万元。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 维权途径 -->
+                    <div class="bg-primary/10 rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fa fa-legal text-primary mr-2"></i>
+                            网络安全维权途径
+                        </h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-phone text-primary mt-1 mr-3"></i>
+                                <span>拨打110报警（涉及刑事犯罪）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-flag text-primary mt-1 mr-3"></i>
+                                <span>向网信部门举报（12377）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-shield text-primary mt-1 mr-3"></i>
+                                <span>向公安机关网络安全部门报案</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-envelope text-primary mt-1 mr-3"></i>
+                                <span>向消费者协会投诉（12315）</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 知识问答 -->
+    <section id="quiz" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">互动测试</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">网络安全知识问答</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    通过以下问答测试您的网络安全知识水平，巩固所学内容，提升安全意识。
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div id="quiz-container" class="space-y-6">
+                    <!-- 问题1 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-4">1. 以下哪种密码最安全？</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q1" value="A" class="mr-3">
+                                        <span>123456</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q1" value="B" class="mr-3">
+                                        <span>password</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q1" value="C" class="mr-3">
+                                        <span>W3b$ec2023!</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q1" value="D" class="mr-3">
+                                        <span>自己的生日</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="quiz-answer hidden mt-4 p-4 bg-success/10 rounded-lg">
+                                <p class="text-success font-medium">正确答案：C</p>
+                                <p class="text-gray-700 text-sm mt-1">解析：安全的密码应包含大小写字母、数字和特殊符号，长度至少12位，且不使用常见单词或个人信息。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题2 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-4">2. 收到一条短信，称您中了大奖，需要点击链接填写个人信息领奖，您应该？</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q2" value="A" class="mr-3">
+                                        <span>立即点击链接，填写信息领奖</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q2" value="B" class="mr-3">
+                                        <span>不理会，直接删除短信</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q2" value="C" class="mr-3">
+                                        <span>先向发送短信的号码回电确认</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q2" value="D" class="mr-3">
+                                        <span>将链接转发给朋友，让他们帮忙看看</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="quiz-answer hidden mt-4 p-4 bg-success/10 rounded-lg">
+                                <p class="text-success font-medium">正确答案：B</p>
+                                <p class="text-gray-700 text-sm mt-1">解析：此类信息多为诈骗，切勿点击不明链接或泄露个人信息，应直接删除并提高警惕。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题3 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-4">3. 在公共场合使用免费Wi-Fi时，以下哪种行为最不安全？</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q3" value="A" class="mr-3">
+                                        <span>浏览新闻网站</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q3" value="B" class="mr-3">
+                                        <span>登录网上银行进行转账</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q3" value="C" class="mr-3">
+                                        <span>使用即时通讯工具聊天</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q3" value="D" class="mr-3">
+                                        <span>观看在线视频</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="quiz-answer hidden mt-4 p-4 bg-success/10 rounded-lg">
+                                <p class="text-success font-medium">正确答案：B</p>
+                                <p class="text-gray-700 text-sm mt-1">解析：公共Wi-Fi安全性较低，容易被监听，不宜进行涉及敏感信息的操作，如网银转账、输入密码等。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题4 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-4">4. 工作中，收到一封来自"领导"的邮件，要求您立即将一份包含公司机密的文件发送到指定邮箱，您应该？</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q4" value="A" class="mr-3">
+                                        <span>立即按照要求发送文件</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q4" value="B" class="mr-3">
+                                        <span>先通过其他方式向领导核实</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q4" value="C" class="mr-3">
+                                        <span>忽略这封邮件，当作没看见</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q4" value="D" class="mr-3">
+                                        <span>删除邮件并向IT部门报告</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="quiz-answer hidden mt-4 p-4 bg-success/10 rounded-lg">
+                                <p class="text-success font-medium">正确答案：B</p>
+                                <p class="text-gray-700 text-sm mt-1">解析：此类邮件可能是钓鱼攻击，应通过电话等其他方式向领导核实，确认无误后再操作，避免泄露公司机密。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题5 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-4">5. 我国哪部法律专门规定了个人信息保护的相关内容？</h3>
+                            <div class="space-y-3">
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q5" value="A" class="mr-3">
+                                        <span>网络安全法</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q5" value="B" class="mr-3">
+                                        <span>数据安全法</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q5" value="C" class="mr-3">
+                                        <span>个人信息保护法</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="q5" value="D" class="mr-3">
+                                        <span>电子商务法</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="quiz-answer hidden mt-4 p-4 bg-success/10 rounded-lg">
+                                <p class="text-success font-medium">正确答案：C</p>
+                                <p class="text-gray-700 text-sm mt-1">解析：《中华人民共和国个人信息保护法》于2021年11月1日起施行，是我国首部专门针对个人信息保护的法律。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 text-center">
+                    <button id="check-answers" class="px-8 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-primary/90 transition-colors">
+                        查看答案
+                    </button>
+                    <button id="reset-quiz" class="ml-4 px-8 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg shadow-md hover:bg-gray-300 transition-colors">
+                        重新答题
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="mt-10 p-6 rounded-xl bg-white shadow-md hidden">
+                    <h3 class="text-xl font-bold mb-4 text-center">您的得分：<span id="score" class="text-primary">0</span>/5</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-6">
+                        <div id="score-bar" class="bg-primary h-4 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p id="result-message" class="text-center text-gray-700"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安全小贴士 -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-bold mb-4">网络安全小贴士</h2>
+                <p class="opacity-90">牢记这些简单实用的安全原则，保护您的数字生活</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <i class="fa fa-refresh text-3xl mb-4"></i>
+                    <h3 class="font-bold mb-2">及时更新</h3>
+                    <p class="text-sm opacity-90">保持操作系统和应用程序更新到最新版本</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <i class="fa fa-shield text-3xl mb-4"></i>
+                    <h3 class="font-bold mb-2">安装防护</h3>
+                    <p class="text-sm opacity-90">使用可靠的杀毒软件和防火墙保护设备</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <i class="fa fa-eye text-3xl mb-4"></i>
+                    <h3 class="font-bold mb-2">保持警惕</h3>
+                    <p class="text-sm opacity-90">不轻信、不点击、不泄露、不转账</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-6 rounded-lg text-center">
+                    <i class="fa fa-bell text-3xl mb-4"></i>
+                    <h3 class="font-bold mb-2">及时报告</h3>
+                    <p class="text-sm opacity-90">发现安全问题立即向相关部门报告</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+                        <i class="fa fa-shield text-primary text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold">网络安全宣传</span>
+                </div>
+                <p class="text-gray-400 mb-6">
+                    提升网络安全意识，构建安全网络环境，守护您的数字生活。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-wechat text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                    <li><a href="#life" class="text-gray-400 hover:text-white transition-colors">生活中的网络安全</a></li>
+                    <li><a href="#work" class="text-gray-400 hover:text-white transition-colors">工作中的网络安全</a></li>
+                    <li><a href="#laws" class="text-gray-400 hover:text-white transition-colors">法规中的网络安全</a></li>
+                    <li><a href="#quiz" class="text-gray-400 hover:text-white transition-colors">知识问答</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-6">资源链接</h3>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">国家网络安全宣传周</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">中国网络安全协会</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">网络安全应急响应中心</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-colors">法律法规全文</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold mb-6">联系我们</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fa fa-envelope text-gray-400 mt-1 mr-3"></i>
+                        <span class="text-gray-400">contact@netsec-example.com</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-phone text-gray-400 mt-1 mr-3"></i>
+                        <span class="text-gray-400">400-123-4567</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+                        <span class="text-gray-400">阜新市数据中心（政务服务中心）</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-500 text-sm">
+            <p>&copy; 2023 网络安全宣传平台 | 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('py-2', 'shadow-lg');
+            navbar.classList.remove('py-3', 'shadow-md');
+        } else {
+            navbar.classList.add('py-3', 'shadow-md');
+            navbar.classList.remove('py-2', 'shadow-lg');
+        }
+    });
+
+    // 移动端菜单切换
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 点击导航链接关闭移动菜单
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+    });
+
+    // 企业安全事件统计图表
+    const ctx = document.getElementById('securityChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['钓鱼攻击', '勒索软件', '数据泄露', '恶意软件', '账号盗用'],
+            datasets: [{
+                label: '企业遭遇的安全事件比例',
+                data: [68, 45, 32, 53, 41],
+                backgroundColor: [
+                    'rgba(22, 93, 255, 0.7)',
+                    'rgba(54, 191, 250, 0.7)',
+                    'rgba(12, 192, 223, 0.7)',
+                    'rgba(0, 180, 42, 0.7)',
+                    'rgba(255, 125, 0, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(22, 93, 255, 1)',
+                    'rgba(54, 191, 250, 1)',
+                    'rgba(12, 192, 223, 1)',
+                    'rgba(0, 180, 42, 1)',
+                    'rgba(255, 125, 0, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: '发生比例 (%)'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+    // 知识问答功能
+    document.getElementById('check-answers').addEventListener('click', function() {
+        // 正确答案
+        const correctAnswers = {
+            q1: 'C',
+            q2: 'B',
+            q3: 'B',
+            q4: 'B',
+            q5: 'C'
+        };
+
+        // 用户答案
+        let userAnswers = {};
+        let score = 0;
+
+        // 收集用户答案并计算分数
+        document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+            const question = radio.name;
+            userAnswers[question] = radio.value;
+
+            if (userAnswers[question] === correctAnswers[question]) {
+                score++;
+            }
+        });
+
+        // 显示答案解析
+        document.querySelectorAll('.quiz-answer').forEach((answer, index) => {
+            answer.classList.remove('hidden');
+        });
+
+        // 显示结果
+        const resultContainer = document.getElementById('quiz-result');
+        const scoreElement = document.getElementById('score');
+        const scoreBar = document.getElementById('score-bar');
+        const resultMessage = document.getElementById('result-message');
+
+        scoreElement.textContent = score;
+        scoreBar.style.width = (score / 5) * 100 + '%';
+
+        // 根据得分显示不同消息
+        if (score === 5) {
+            resultMessage.textContent = '太棒了！您对网络安全知识掌握得非常好！';
+        } else if (score >= 3) {
+            resultMessage.textContent = '不错！您具备基本的网络安全知识，但还有提升空间。';
+        } else {
+            resultMessage.textContent = '建议您多学习网络安全知识，提高安全意识。';
+        }
+
+        resultContainer.classList.remove('hidden');
+    });
+
+    // 重置问答
+    document.getElementById('reset-quiz').addEventListener('click', function() {
+        // 清除选中状态
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.checked = false;
+        });
+
+        // 隐藏答案解析
+        document.querySelectorAll('.quiz-answer').forEach(answer => {
+            answer.classList.add('hidden');
+        });
+
+        // 隐藏结果
+        document.getElementById('quiz-result').classList.add('hidden');
+    });
+
+    // 滚动动画
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+        fadeInObserver.observe(element);
+    });
+</script>
+</body>
+</html>
